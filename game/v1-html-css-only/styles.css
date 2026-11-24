@@ -1,0 +1,221 @@
+body {
+    background-color: rgb(250, 217, 217);
+    color: rgb(26, 71, 98);
+    min-width: 700px;
+    margin: 10px;
+}
+
+header {
+    display: flex;
+    max-width: 1100px;
+    margin: auto;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    align-items: center;
+    
+}
+
+header h1 {
+    font-size: 50px;
+    margin: auto;  
+    margin-top: 30px;
+}
+
+.playareabtns button {
+    border-radius: 10px;
+    transition: .4s ease;
+}
+
+.playareabtns button:hover {
+    scale: 1.1;
+}
+
+header h2 {
+    justify-content: flex-start;
+    font-size: 16px;
+    background-color: rgb(255, 253, 242);
+    padding: 10px;
+    border-radius: 15px;
+    
+}
+
+.banner {
+    padding: 10px;
+    display: block;
+    max-width: 1100px;
+    height: 35px;
+    margin: auto ;
+    border-radius: 10px;
+    background-image: url(images/icing4.png);
+    background-size: 50px;
+    background-repeat: repeat;
+    
+}
+
+.avatar1 {
+    width: 200px;
+    display: block;
+    padding: 20px;
+    
+    
+}
+
+
+.avatar2 {
+    width: 200px;
+    display: block;
+    
+    padding: 20px
+}
+
+main {
+    max-width: 1100px;
+    display: flex;
+    margin: auto;
+    padding: 30px;
+    padding-top: 0;
+    
+}
+
+#playerone{
+    flex: 1;
+    display: grid;
+    height: 450px;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-row-gap: 50px;
+    
+}
+   
+
+#playerone img {
+    background-color:  rgb(255, 195, 195);
+    margin: 10px;
+    height: 230px;
+    border-radius: 15px; 
+    padding: 10px;   
+}
+
+
+#playertwo{
+    flex: 1;
+    display: grid;
+    height: 450px;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-row-gap: 50px;
+    
+}
+
+#playertwo img {
+    background-color:  rgb(255, 195, 195);
+    margin: 10px;
+    height: 230px;
+    border-radius: 15px; 
+    padding: 10px;
+      
+}
+
+#playarea{
+    flex: 2;
+    background-color: rgb(247, 162, 162);
+    border-radius: 20px;
+    height: 450px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.playareabtns {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px;
+}
+
+.playareabtns button {
+    padding: 10px;
+    width: 100px;
+    background-color: rgb(255, 253, 242);
+    font-size: 18px;
+    color: rgb(42, 72, 90);
+    
+
+}
+
+.score {
+    background-color:  rgb(255, 253, 242);
+    max-width: 35px;
+    padding: 10px;
+    margin: auto;
+    text-align: center;
+    font-size: 30px;
+    border-radius: 10px;
+}
+
+.identifier {
+    margin: auto;
+    max-width: 100px;
+    background-color:  #fffdf2;
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 20px;
+    
+}
+
+#soundtoggle {
+   min-width: 103px;
+   scale: 50%;
+   min-height: 103px;
+}
+
+
+
+header img {
+    height: 50px;
+    width: 50px;
+    transition: .5s ease;
+}
+
+#soundtoggle:hover{
+    scale: .7;
+}
+
+
+#textnotices{
+    margin: auto;
+   margin-top: 15px;
+    text-align: center;
+}
+
+#textnotices h1 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+#info {
+    max-width: 100px;
+    text-align: center;
+    transition: .5s ease;
+}
+
+#instructions{
+    position: relative;
+    text-align: right;
+    
+}
+
+.infotext {
+    background-color: rgb(255, 253, 242);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 5px;
+    position: absolute;
+    display: none;
+
+}
+
+#info:hover {
+    scale: 1.2;
+}
+
+.infotext.show{
+    display: block;
+}
