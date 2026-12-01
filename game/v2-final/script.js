@@ -1,0 +1,131 @@
+(function(){
+    'use strict';
+    console.log('reading JS');
+
+    const startGame = document.querySelector("#startgame");
+    const gameControl = document.querySelector('#gamecontrol');
+    const game = document.querySelector('.playareabtns');
+    const scoreOne = document.querySelector('#score1');
+    const scoreTwo = document.querySelector('#score2');
+    const quitArea = document.querySelector('#quitarea');
+
+    const how2play = document.querySelector('#info');
+
+    const actionArea = document.querySelector('#playarea');
+
+    how2play.addEventListener('click', function(){
+        // need to add overlay for instructions
+    });
+
+    // need to add reaction imgs for losing or winning
+    //need to add dice roll animation
+    //more cake stuff
+    //sound
+
+    const gameData = {
+        dice: ['1die.jpg', '2die.jpg', '3die.jpg', 
+            '4die.jpg', '5die.jpg', '6die.jpg'],
+        players: ['player 1', 'player 2'],
+        score: [0, 0],
+        roll1: 0,
+        roll2: 0,
+        rollSum: 0,
+        index: 0,
+        gameEnd: 50
+    };
+
+    quitArea.addEventListener('click', function(event) {
+    if (event.target.id === 'quit') {
+        location.reload();
+    }
+});
+
+    startGame.addEventListener('click', function(){
+        gameData.index = Math.round(Math.random());
+
+        gameControl.innerHTML = '<h2>The Game has Started</h2>';
+        quitArea.innerHTML += '<button id = "quit"> Wanna Quit? </button>';
+
+
+        //console.log('set up the turn');
+        setUpTurn();
+    });
+
+    function setUpTurn(){
+        gameControl.innerHTML = '<h2>The Game has Started</h2>';
+        gameControl.innerHTML += `<p>Roll the dice for the ${gameData.players[gameData.index]}</p>`;
+        actionArea.innerHTML = '<button id = "roll">Roll</button>';
+        document.querySelector('#roll').addEventListener('click', function(){
+            //console.log('Roll the Dice!');
+            throwDice();
+        });
+    }
+
+    function throwDice(){
+        actionArea.innerHTML = "";
+        gameData.roll1 = Math.floor(Math.random()* 6) + 1;
+        gameData.roll2 = Math.floor(Math.random()* 6) + 1;
+        game.innerHTML = `<p>Roll the dice for the ${gameData.players[gameData.index]}</p>`;
+        game.innerHTML += `<img src = "images/${gameData.dice[gameData.roll1-1]}"> <img src = "images/${gameData.dice[gameData.roll2-1]}">`;
+        gameData.rollSum = gameData.roll1 + gameData.roll2;
+
+        if(gameData.rollSum === 2){
+            gameControl.innerHTML += '<p>you rolled snake eyes! All your cake mysteriously disappeared...</p>';
+            gameData.score[gameData.index] = 0;
+            gameData.index ? (gameData.index = 0) : (gameData.index = 1);
+            showCurrentScore();
+            setTimeout(setUpTurn, 2000);
+        }
+
+        else if (gameData.roll1 === 1 || gameData.roll2 === 1){
+            //changes players
+            let otherPlayer = gameData.index ? 0 : 1;
+            let stolenPoints = Math.min(5, gameData.score[gameData.index]);
+
+            gameData.score[gameData.index] -= stolenPoints;
+            gameData.score[otherPlayer] += stolenPoints;
+            gameData.index ? (gameData.index = 0) : (gameData.index = 1);
+            gameControl.innerHTML += `<p>one of your rolls was a one, the other player stole 5 slices! switching to ${gameData.players[gameData.index]}</p>`;
+            showCurrentScore();
+            setTimeout(setUpTurn, 2000);
+        }
+
+        else {
+            gameData.score[gameData.index] = gameData.score[gameData.index] + gameData.rollSum;
+            
+            actionArea.innerHTML = '<button id = "rollagain"> Roll Again</button> or <button id = "pass">Pass</button>';
+
+            document.querySelector('#rollagain').addEventListener('click', function(){
+                throwDice();
+            });
+
+            document.querySelector('#pass').addEventListener('click', function(){
+                gameData.index ? (gameData.index = 0) : (gameData.index = 1);
+                setUpTurn();
+
+            });
+            checkWinCondition ();
+        }
+        
+    }
+
+    function checkWinCondition (){
+        if (gameData.score[gameData.index] > gameData.gameEnd){
+            gameControl.innerHTML = `<h2>${gameData.players[gameData.index] } wins with ${gameData.score[gameData.index]} points!</h2><br> <button id = "quit"> Wanna Quit? </button>`;
+            actionArea.innerHTML = '';
+            quitArea.innerHTML = '';
+            document.querySelector('#quit').innerHTML = 'start new game';
+        } else {
+            //show current score 
+            showCurrentScore();
+        }
+    }
+
+    function showCurrentScore (){
+        scoreOne.innerHTML = `${gameData.score[0]}`;
+        scoreTwo.innerHTML = `${gameData.score[1]}`;
+    }
+
+
+
+})();
