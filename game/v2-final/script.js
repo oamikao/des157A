@@ -8,14 +8,41 @@
     const scoreOne = document.querySelector('#score1');
     const scoreTwo = document.querySelector('#score2');
     const quitArea = document.querySelector('#quitarea');
-
     const how2play = document.querySelector('#info');
-
     const actionArea = document.querySelector('#playarea');
+   
 
-    how2play.addEventListener('click', function(){
-        // need to add overlay for instructions
+    //audio
+
+    const startMusic = new Audio ('sounds/bg.mp3');
+    const audiobtn = document.querySelector('#soundtoggle');
+
+    audiobtn.addEventListener('click', function(){
+        startMusic.play();
+
+       
     });
+
+  
+
+    
+
+
+    how2play.addEventListener('click', function(event){
+        event.preventDefault();
+        document.querySelector('#overlay').className = "showing"
+    });
+
+    document.querySelector('.close').addEventListener('click', function(event){
+        event.preventDefault;
+          document.querySelector("#overlay").className = "hidden"
+    });
+
+    document.addEventListener('keydown', function(event){
+        if (event.key === 'Escape'){
+            document.querySelector("#overlay").className = "hidden"
+        }
+    })
 
     // need to add reaction imgs for losing or winning
     //need to add dice roll animation
@@ -34,11 +61,19 @@
         gameEnd: 50
     };
 
+
+    // allows for quit button to work when it is at the bottom (quitarea) or top (gamecontrol) of page 
     quitArea.addEventListener('click', function(event) {
-    if (event.target.id === 'quit') {
-        location.reload();
-    }
-});
+        if (event.target.id === 'quit') {
+            location.reload();
+        }
+    });
+
+    gameControl.addEventListener('click', function(event) {
+        if (event.target.id === 'quit') {
+            location.reload();
+        }
+    });
 
     startGame.addEventListener('click', function(){
         gameData.index = Math.round(Math.random());
@@ -79,6 +114,7 @@
 
         else if (gameData.roll1 === 1 || gameData.roll2 === 1){
             //changes players
+            //other player steals 5 points then switches to them
             let otherPlayer = gameData.index ? 0 : 1;
             let stolenPoints = Math.min(5, gameData.score[gameData.index]);
 
@@ -114,6 +150,7 @@
             gameControl.innerHTML = `<h2>${gameData.players[gameData.index] } wins with ${gameData.score[gameData.index]} points!</h2><br> <button id = "quit"> Wanna Quit? </button>`;
             actionArea.innerHTML = '';
             quitArea.innerHTML = '';
+
             document.querySelector('#quit').innerHTML = 'start new game';
         } else {
             //show current score 

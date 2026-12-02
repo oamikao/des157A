@@ -7,6 +7,9 @@
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -16,16 +19,26 @@
 
 <body>
     <header>
-        <img src="images/ellipse.png" id="soundtoggle" alt="sound toggle" width="100" height="100">
+        <a href="#" id="soundtoggle"><img src="images/ellipse.png" alt="sound toggle" width="100" height="100"></a>
         <h1>Have Your Cake!</h1>
         <div id="instructions"> 
-            <h2 id="info">How to Play</h2>
+            <h2 id="info"><a href="#">How to Play</a></h2>
             <p class="infotext">These are instructions on how to play the game</p>
         </div>
        
     </header>
 
     <div class="banner"></div>
+
+    <section id="overlay" class="hidden">
+        <article>
+            <p>It's time to finally have your cake and eat it!</p>
+            <p>Challenge your opponent by rolling die to collect cake slices, first to 50 slices win. </p>
+            <p> Be cautious with your rolls! Rolling a one will allow your opponent to steal 5 slices. Rolling double ones will empty out your horde.</p>
+        <button class="close">close</button></article>
+        
+    </section>
+
 
 
         
@@ -37,7 +50,7 @@
 
         <div id="playerone">
            <p id="score1"></p>
-           <img src="images/P1.png" alt="p1 avatar" class="avatar1" width="500" height="500">
+           <img src="images/p1gif.gif" alt="p1 avatar" class="avatar1" width="500" height="500">
            <p class="identifier">Player 1</p> 
         </div>
 
@@ -50,7 +63,7 @@
 
         <div id="playertwo">
             <p id="score2"></p>
-            <img src="images/P2.png" alt="p2 avatar" class="avatar2" width="" height="">
+            <img src="images/p2gif.gif" alt="p2 avatar" class="avatar2" width="" height="">
             <p class="identifier">Player 2</p> 
         </div>
 
