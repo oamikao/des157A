@@ -20,6 +20,7 @@
     audiobtn.addEventListener('click', function(){
         startMusic.play();
 
+        
        
     });
 
