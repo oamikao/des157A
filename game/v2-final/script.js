@@ -15,19 +15,33 @@
     //audio
 
     const startMusic = new Audio ('sounds/bg.mp3');
+    const meow1 = new Audio ('sounds/catmeow1.mp3');
+    const meow2 = new Audio ('sounds/catmeow2.mp3');
     const audiobtn = document.querySelector('#soundtoggle');
+    const muteBtn = document.querySelector('#mute');
+    const pfp1 = document.querySelector('.avatar1');
+    const pfp2 = document.querySelector('.avatar2');
+    
 
     audiobtn.addEventListener('click', function(){
         startMusic.play();
 
-        
-       
     });
 
+    muteBtn.addEventListener('click', function (){
+        startMusic.pause();
+    });
+
+    pfp1.addEventListener('click', function(){
+        meow1.play();
+    });
+
+    pfp2.addEventListener('click', function(){
+        meow2.play();
+    });
   
 
-    
-
+    //overlay stuff
 
     how2play.addEventListener('click', function(event){
         event.preventDefault();
@@ -45,14 +59,10 @@
         }
     })
 
-    // need to add reaction imgs for losing or winning
-    //need to add dice roll animation
-    //more cake stuff
-    //sound
 
     const gameData = {
-        dice: ['1die.jpg', '2die.jpg', '3die.jpg', 
-            '4die.jpg', '5die.jpg', '6die.jpg'],
+        dice: ['1die.png', '2die.png', '3die.png', 
+            '4die.png', '5die.png', '6die.png'],
         players: ['player 1', 'player 2'],
         score: [0, 0],
         roll1: 0,
@@ -75,6 +85,8 @@
             location.reload();
         }
     });
+
+    
 
     startGame.addEventListener('click', function(){
         gameData.index = Math.round(Math.random());
@@ -102,15 +114,15 @@
         gameData.roll1 = Math.floor(Math.random()* 6) + 1;
         gameData.roll2 = Math.floor(Math.random()* 6) + 1;
         game.innerHTML = `<p>Roll the dice for the ${gameData.players[gameData.index]}</p>`;
-        game.innerHTML += `<img src = "images/${gameData.dice[gameData.roll1-1]}"> <img src = "images/${gameData.dice[gameData.roll2-1]}">`;
         gameData.rollSum = gameData.roll1 + gameData.roll2;
 
         if(gameData.rollSum === 2){
             gameControl.innerHTML += '<p>you rolled snake eyes! All your cake mysteriously disappeared...</p>';
+            actionArea.innerHTML += `<div id = 'dice'><img src = "images/${gameData.dice[gameData.roll1-1]}" width = "130px"> <img src = "images/${gameData.dice[gameData.roll2-1]}"width = "130px"></div>`;
             gameData.score[gameData.index] = 0;
             gameData.index ? (gameData.index = 0) : (gameData.index = 1);
             showCurrentScore();
-            setTimeout(setUpTurn, 2000);
+            setTimeout(setUpTurn, 2500);
         }
 
         else if (gameData.roll1 === 1 || gameData.roll2 === 1){
@@ -123,14 +135,16 @@
             gameData.score[otherPlayer] += stolenPoints;
             gameData.index ? (gameData.index = 0) : (gameData.index = 1);
             gameControl.innerHTML += `<p>one of your rolls was a one, the other player stole 5 slices! switching to ${gameData.players[gameData.index]}</p>`;
-            showCurrentScore();
-            setTimeout(setUpTurn, 2000);
+            actionArea.innerHTML += `<div id = 'dice'><img src = "images/${gameData.dice[gameData.roll1-1]}" width = "130px"> <img src = "images/${gameData.dice[gameData.roll2-1]}"width = "130px"></div>`;            showCurrentScore();
+            setTimeout(setUpTurn, 2500);
         }
 
         else {
             gameData.score[gameData.index] = gameData.score[gameData.index] + gameData.rollSum;
             
-            actionArea.innerHTML = '<button id = "rollagain"> Roll Again</button> or <button id = "pass">Pass</button>';
+            actionArea.innerHTML += '<button id = "rollagain"> Roll Again</button> or <button id = "pass">Pass</button> <br>';
+
+            actionArea.innerHTML += `<div id = 'dice'><img src = "images/${gameData.dice[gameData.roll1-1]}" width = "130px"> <img src = "images/${gameData.dice[gameData.roll2-1]}"width = "130px"></div>`;
 
             document.querySelector('#rollagain').addEventListener('click', function(){
                 throwDice();
@@ -148,6 +162,7 @@
 
     function checkWinCondition (){
         if (gameData.score[gameData.index] > gameData.gameEnd){
+            showCurrentScore();
             gameControl.innerHTML = `<h2>${gameData.players[gameData.index] } wins with ${gameData.score[gameData.index]} points!</h2><br> <button id = "quit"> Wanna Quit? </button>`;
             actionArea.innerHTML = '';
             quitArea.innerHTML = '';
