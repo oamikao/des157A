@@ -1,6 +1,5 @@
 body {
     background-color: rgb(250, 217, 217);
-    
     min-width: 700px;
     margin: 10px;
 }
@@ -297,8 +296,8 @@ header img {
 }
 
 #instructions{
-    position: relative;
-    text-align: right;
+   display: flex;
+   gap: 8px;
     
 }
 
@@ -371,4 +370,14 @@ header img {
 
 #dice {
     margin-top: 140px;
+}
+
+aside {
+    
+    text-align: center;
+    margin-top: 10px;
+}
+
+aside a {
+    color: #c13f3f;
 }
